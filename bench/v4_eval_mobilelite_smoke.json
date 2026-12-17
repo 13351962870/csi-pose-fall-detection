@@ -1,0 +1,166 @@
+{
+  "tag": "smoke",
+  "model": "mobilelite",
+  "channels": 2,
+  "channel_names": [
+    "amplitude",
+    "doppler"
+  ],
+  "params": 12313,
+  "epochs": 1,
+  "aug": true,
+  "best_val_acc": 0.29435483870967744,
+  "accuracy": 0.294,
+  "fall": {
+    "fall_recall": 0.0,
+    "fall_precision": 0.0,
+    "fall_f1": 0.0,
+    "false_alarm_rate": 0.0,
+    "tp": 0,
+    "fn": 45,
+    "fp": 0,
+    "tn": 455
+  },
+  "per_class": [
+    {
+      "class": "lie down",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 66
+    },
+    {
+      "class": "fall",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 45
+    },
+    {
+      "class": "walk",
+      "precision": 0.294,
+      "recall": 1.0,
+      "f1": 0.4544049459041731,
+      "support": 147
+    },
+    {
+      "class": "pickup",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 50
+    },
+    {
+      "class": "run",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 121
+    },
+    {
+      "class": "sit down",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 40
+    },
+    {
+      "class": "stand up",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 31
+    }
+  ],
+  "confusion": [
+    [
+      0,
+      0,
+      66,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      45,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      147,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      50,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      121,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      40,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      31,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "latency_ms": 1.51,
+  "test_samples": 500,
+  "wireless": {
+    "band": "5 GHz",
+    "standard": "IEEE 802.11n (HT20)",
+    "bandwidth_mhz": 20,
+    "nic": "Intel 5300 (Linux 802.11n CSI Tool)",
+    "tx_rx": "1 TX × 3 RX（3 个天线对）",
+    "subcarriers": 30,
+    "subcarrier_groups": 90,
+    "packets_per_window": 250,
+    "packet_rate_hz": 1000,
+    "scenario": "室内办公室，视距（LOS），6 名受试者",
+    "window_seconds": 0.25
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.8606067510115192,
+      "train_acc": 0.32562232838823235,
+      "val_loss": 1.7928851612152592,
+      "val_acc": 0.29435483870967744,
+      "seconds": 6.5
+    }
+  ],
+  "trained_at": "2026-12-15 19:28:09"
+}

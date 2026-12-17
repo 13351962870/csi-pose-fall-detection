@@ -1,0 +1,25 @@
+# ---- Python 环境与缓存 ----
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# ---- IDE ----
+.idea/
+.vscode/
+
+# ---- 大数据集与历史版本（体积过大，不入库）----
+Data/
+versions/
+cache/
+
+# ---- 日志与临时备份 ----
+*.log
+*.bak
+*.bak2
+server.err
+
+# ---- 系统文件 ----
+.DS_Store
+Thumbs.db
+desktop.ini
