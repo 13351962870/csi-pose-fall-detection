@@ -1,0 +1,198 @@
+{
+  "tag": "probe",
+  "model": "mobilelite",
+  "channels": 2,
+  "channel_names": [
+    "amplitude",
+    "doppler"
+  ],
+  "params": 12313,
+  "epochs": 5,
+  "aug": true,
+  "best_val_acc": 0.6350806451612904,
+  "accuracy": 0.618,
+  "fall": {
+    "fall_recall": 0.5777777777777777,
+    "fall_precision": 0.43333333333333335,
+    "fall_f1": 0.4952380952380952,
+    "false_alarm_rate": 0.07472527472527472,
+    "tp": 26,
+    "fn": 19,
+    "fp": 34,
+    "tn": 421
+  },
+  "per_class": [
+    {
+      "class": "lie down",
+      "precision": 0.475,
+      "recall": 0.5757575757575758,
+      "f1": 0.5205479452054794,
+      "support": 66
+    },
+    {
+      "class": "fall",
+      "precision": 0.43333333333333335,
+      "recall": 0.5777777777777777,
+      "f1": 0.4952380952380952,
+      "support": 45
+    },
+    {
+      "class": "walk",
+      "precision": 0.7637362637362637,
+      "recall": 0.9455782312925171,
+      "f1": 0.844984802431611,
+      "support": 147
+    },
+    {
+      "class": "pickup",
+      "precision": 0.5185185185185185,
+      "recall": 0.56,
+      "f1": 0.5384615384615384,
+      "support": 50
+    },
+    {
+      "class": "run",
+      "precision": 0.7910447761194029,
+      "recall": 0.4380165289256198,
+      "f1": 0.5638297872340425,
+      "support": 121
+    },
+    {
+      "class": "sit down",
+      "precision": 0.44642857142857145,
+      "recall": 0.625,
+      "f1": 0.5208333333333334,
+      "support": 40
+    },
+    {
+      "class": "stand up",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 31
+    }
+  ],
+  "confusion": [
+    [
+      38,
+      4,
+      0,
+      10,
+      0,
+      14,
+      0
+    ],
+    [
+      3,
+      26,
+      3,
+      3,
+      8,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      139,
+      0,
+      6,
+      0,
+      0
+    ],
+    [
+      7,
+      5,
+      5,
+      28,
+      0,
+      5,
+      0
+    ],
+    [
+      6,
+      20,
+      34,
+      5,
+      53,
+      3,
+      0
+    ],
+    [
+      10,
+      2,
+      0,
+      2,
+      0,
+      25,
+      1
+    ],
+    [
+      14,
+      3,
+      1,
+      6,
+      0,
+      7,
+      0
+    ]
+  ],
+  "latency_ms": 1.16,
+  "test_samples": 500,
+  "wireless": {
+    "band": "5 GHz",
+    "standard": "IEEE 802.11n (HT20)",
+    "bandwidth_mhz": 20,
+    "nic": "Intel 5300 (Linux 802.11n CSI Tool)",
+    "tx_rx": "1 TX × 3 RX（3 个天线对）",
+    "subcarriers": 30,
+    "subcarrier_groups": 90,
+    "packets_per_window": 250,
+    "packet_rate_hz": 1000,
+    "scenario": "室内办公室，视距（LOS），6 名受试者",
+    "window_seconds": 0.25
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.8556119513505662,
+      "train_acc": 0.32361076188081467,
+      "val_loss": 1.932945878274979,
+      "val_acc": 0.15120967741935484,
+      "seconds": 10.9
+    },
+    {
+      "epoch": 2,
+      "train_loss": 1.506968766383439,
+      "train_acc": 0.45863716369122454,
+      "val_loss": 1.2526098412852134,
+      "val_acc": 0.5201612903225806,
+      "seconds": 10.8
+    },
+    {
+      "epoch": 3,
+      "train_loss": 1.2841983756019089,
+      "train_acc": 0.5164697007794821,
+      "val_loss": 1.235007878272764,
+      "val_acc": 0.4939516129032258,
+      "seconds": 10.2
+    },
+    {
+      "epoch": 4,
+      "train_loss": 1.1924543400820338,
+      "train_acc": 0.5622328388232336,
+      "val_loss": 1.2689092466908116,
+      "val_acc": 0.5040322580645161,
+      "seconds": 5.2
+    },
+    {
+      "epoch": 5,
+      "train_loss": 1.1320662238743546,
+      "train_acc": 0.5901433241136536,
+      "val_loss": 0.9494672186913029,
+      "val_acc": 0.6350806451612904,
+      "seconds": 5.2
+    }
+  ],
+  "trained_at": "2026-12-15 19:40:09"
+}

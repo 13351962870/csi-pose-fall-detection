@@ -1,0 +1,42 @@
+{
+  "_comment": "告警下发设备清单。http 用 POST JSON；mqtt 走最小客户端。enabled=false 表示演示时先不启用。",
+  "devices": [
+    {
+      "id": "nurse",
+      "name": "护士站大屏",
+      "kind": "http",
+      "url": "http://127.0.0.1:5055/hook/nurse",
+      "enabled": true,
+      "timeout_ms": 1200,
+      "note": "局域网内的值班终端，收到告警后弹窗并响铃"
+    },
+    {
+      "id": "family",
+      "name": "家属手机（推送网关）",
+      "kind": "http",
+      "url": "http://127.0.0.1:5055/hook/family",
+      "enabled": true,
+      "timeout_ms": 1200,
+      "note": "接微信/短信网关，演示时由本地模拟接收端替代"
+    },
+    {
+      "id": "light",
+      "name": "走廊智能灯控",
+      "kind": "http",
+      "url": "http://127.0.0.1:5055/hook/light",
+      "enabled": true,
+      "timeout_ms": 1000,
+      "note": "ESP32 灯控板，POST 后把走廊灯拉到 100% 亮度"
+    },
+    {
+      "id": "door",
+      "name": "门禁对讲（MQTT）",
+      "kind": "mqtt",
+      "broker": "127.0.0.1",
+      "port": 1883,
+      "topic": "home/door/alert",
+      "enabled": false,
+      "note": "需要本地 mosquitto；未部署时保持关闭"
+    }
+  ]
+}

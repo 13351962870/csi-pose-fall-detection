@@ -1,0 +1,7 @@
+# 初版运行依赖（Python 3.10，CPU 版 PyTorch 即可跑通）
+torch>=2.0
+torchvision>=0.15
+numpy>=1.21
+scipy>=1.7
+einops>=0.4
+flask>=3.0

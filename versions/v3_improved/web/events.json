@@ -1,0 +1,26 @@
+[
+  {
+    "id": "16c0efdb",
+    "time": "2026-12-11 14:08:42",
+    "source": "单样本 · 上传测试_跌倒.npy",
+    "model": "lenet",
+    "model_display": "LeNetCNN",
+    "predicted": "fall",
+    "predicted_cn": "跌倒",
+    "confidence": 0.9999,
+    "detail": "",
+    "status": "待处置"
+  },
+  {
+    "id": "53b75a59",
+    "time": "2026-12-11 13:56:35",
+    "source": "连续监测 · 5/11 窗触发",
+    "model": "mobilelite",
+    "model_display": "MobileLiteCNN",
+    "predicted": "fall",
+    "predicted_cn": "跌倒",
+    "confidence": 0.9666,
+    "detail": "连续 3 窗判为跌倒，阈值 0.50",
+    "status": "待处置"
+  }
+]

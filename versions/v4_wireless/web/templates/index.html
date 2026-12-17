@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSI 人体姿态与跌倒检测 · 演示系统</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=40" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="brand-text">
+          <h1>CSI 人体姿态与跌倒检测</h1>
+          <p>基于 WiFi 信道状态信息的非接触式动作识别与跌倒预警</p>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="room" role="tab">仿真判定</button>
+        <button class="tab" data-tab="model" role="tab">模型能力</button>
+        <button class="tab" data-tab="events" role="tab">
+          告警记录<span class="badge" id="event-badge" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="sys-chip" id="sys-chip">
+        <span class="dot"></span><span id="sys-text">正在连接…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+
+    <div class="selfbar" id="selfbar">
+      <span class="selfbar-title">系统自测</span>
+      <span id="selfbar-summary">正在读取自测结果…</span>
+      <span class="selfbar-chips" id="selfbar-chips"></span>
+    </div>
+
+    
+
+    
+
+    
+
+        <!-- ========== 仿真判定（场景 + 单窗 + 连续 + 批量） ========== -->
+    <section class="pane active" id="pane-room">
+      <div class="selftest-strip" data-scope="judge"></div>
+      <div class="room-switch" role="tablist">
+        <button class="rv-btn active" data-view="scene" role="tab">
+          <b>仿真现场</b><span>房间剧本 · 下一步预测 · 告警联动</span>
+        </button>
+        <button class="rv-btn" data-view="judge" role="tab">
+          <b>判定台</b><span>窗口级 → 序列级 → 整库级</span>
+        </button>
+        <span class="rs-hint">先看现场怎么动，再看凭什么判</span>
+      </div>
+      <div class="room-shell room-views">
+        <div class="room-view active" id="view-scene">
+        <div class="card room-hero" id="blk-scene">
+          <div class="card-head">
+            <h2>客厅 · 房间级预警仿真</h2>
+            <span class="cap" id="room-meta">待启动</span>
+          </div>
+
+          <div class="room-stage-wrap">
+            <div class="room-stage" id="room-stage">
+              <canvas id="room-canvas" width="1000" height="500"></canvas>
+              <div class="room-overlay">
+                <div class="room-chip" id="room-chip-action">当前动作：—</div>
+                <div class="room-chip" id="room-chip-obs">观测：0.0 s</div>
+                <div class="room-chip live" id="room-chip-src">数据源：示例样本</div>
+              </div>
+              <div class="room-alarm" id="room-alarm" hidden>
+                <div class="ra-pulse"></div>
+                <div class="ra-body">
+                  <h3>检测到跌倒，已启动应急处置</h3>
+                  <p id="room-alarm-sub">—</p>
+                  <div class="ra-actions">
+                    <button class="btn danger" id="room-alarm-ack">我已确认</button>
+                    <button class="btn ghost" id="room-alarm-close">关闭</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="room-hud">
+              <div class="hud-block">
+                <div class="hud-head">
+                  <h3>下一步动作预测</h3>
+                  <span class="cap" id="room-next-cap">模型后验 × 场景先验</span>
+                </div>
+                <div class="next-hero">
+                  <div>
+                    <span class="next-label">最可能发生</span>
+                    <div class="next-class" id="room-next-class">—</div>
+                  </div>
+                  <div class="next-prob" id="room-next-prob">—</div>
+                </div>
+                <div class="next-bars" id="room-next-bars"></div>
+                <div class="next-foot"><span>当前动作后验</span><b id="room-cur">—</b></div>
+              </div>
+
+              <div class="hud-block">
+                <div class="hud-head">
+                  <h3>跌倒风险</h3>
+                  <span class="level-pill calm" id="room-level">平稳</span>
+                </div>
+                <div class="risk-meter">
+                  <div class="risk-fill" id="room-risk-fill"></div>
+                  <span id="room-risk-num">0%</span>
+                </div>
+                <p class="risk-hint" id="room-risk-hint">连续两窗风险 ≥ 50% 才触发告警并下发设备</p>
+              </div>
+
+              <div class="hud-block hud-sum">
+                <div class="hud-head">
+                  <h3>联动摘要</h3>
+                  <span class="cap">随仿真同步</span>
+                </div>
+                <ul class="hud-list">
+                  <li><span>设备下发</span><b class="hud-val" id="hud-dev">未测试</b></li>
+                  <li><span>信道护栏</span><b class="hud-val" id="hud-sec">未演练</b></li>
+                  <li><span>无线链路</span><b class="hud-val" id="hud-link">—</b></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="room-controls">
+            <button class="btn primary" id="room-play">开始仿真</button>
+            <button class="btn ghost" id="room-reset">重置</button>
+            <div class="inline-field">
+              <span class="field-label">速度</span>
+              <select id="room-speed" class="select narrow-select">
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+                <option value="4">4×</option>
+              </select>
+            </div>
+            <span class="hint" id="room-status">点「开始仿真」，老人按居家剧本在客厅活动</span>
+          </div>
+
+          <div class="room-track" id="room-track"></div>
+        </div>
+
+        <div class="card room-linkage" id="blk-linkage">
+          <div class="card-head">
+            <h2>场景联动</h2>
+            <span class="cap">一次跌倒 → 设备下发 · 安全护栏 · 无线链路</span>
+          </div>
+          <div class="linkage-grid">
+            <section class="lk-col">
+              <header>
+                <span class="lk-badge">设备</span>
+                <h3>下发通道</h3>
+                <button class="btn link" id="room-dev-test">全部测试</button>
+              </header>
+              <ul class="dev-list" id="room-dev-list"></ul>
+            </section>
+
+            <section class="lk-col">
+              <header>
+                <span class="lk-badge warn">安全</span>
+                <h3>信道护栏</h3>
+                <span class="cap">重放 / 伪造 / 对抗</span>
+              </header>
+              <div class="drill-row">
+                <button class="btn ghost small" data-drill="replay">重放攻击</button>
+                <button class="btn ghost small" data-drill="forged">伪造注入</button>
+                <button class="btn ghost small" data-drill="fgsm">对抗扰动</button>
+              </div>
+              <div class="drill-out" id="room-drill">三种攻击都在后端真实执行，点一次出判定与拦截结果；首次点击会登记 7 个“本人窗口”作指纹基准。</div>
+            </section>
+
+            <section class="lk-col">
+              <header>
+                <span class="lk-badge live">链路</span>
+                <h3>无线参数</h3>
+                <span class="cap" id="room-link-cap">5 GHz</span>
+              </header>
+              <div class="link-rows" id="room-link-rows"></div>
+            </section>
+          </div>
+        </div>
+      
+        </div>
+
+        <div class="room-view" id="view-judge">
+      <!-- ---------- 判定台：窗口级 / 序列级 / 整库级，一个模块一条流水线 ---------- -->
+      <section class="pane-block judge" id="blk-judge">
+        <div class="card judge-card">
+          <div class="card-head judge-head">
+            <h2>判定台 · 一个窗口到整库，一次跑完</h2>
+            <span class="cap">同一套模型与阈值 · 窗口级 → 序列级 → 整库级</span>
+          </div>
+
+          <div class="judge-bar">
+            <div class="jb-group">
+              <span class="jb-label">推理模型</span>
+              <div class="segmented small" id="model-seg-single">
+                <button class="seg active" data-model="fusion"><b>三流融合</b><small>95.80%</small></button>
+                <button class="seg" data-model="lenet"><b>LeNetCNN</b><small>93.00%</small></button>
+                <button class="seg" data-model="mobilelite"><b>MobileLiteCNN</b><small>91.20%</small></button>
+              </div>
+            </div>
+            <div class="jb-group knobs">
+              <label class="jb-knob"><span>连续窗 K</span><input type="range" id="k-range" min="1" max="6" value="3" /><b id="k-val">3</b></label>
+              <label class="jb-knob"><span>滑窗步长</span>
+                <select id="stride-select" class="select">
+                  <option value="10">10 帧</option>
+                  <option value="25" selected>25 帧</option>
+                  <option value="50">50 帧</option>
+                </select>
+              </label>
+              <label class="jb-knob"><span>跌倒阈值</span><input type="range" id="th-range" min="0.2" max="0.9" step="0.05" value="0.5" /><b id="th-val">0.50</b></label>
+            </div>
+            <div class="jb-actions">
+              <button class="btn primary" id="btn-judge-all">一键判定（窗口 → 序列 → 整库）</button>
+            </div>
+          </div>
+
+          <div class="judge-summary" id="judge-summary" hidden></div>
+
+          <div class="jstep-nav" id="jstep-nav">
+            <button class="jstep active" data-step="stg-window">
+              <b>01</b><span>窗口级</span><i>0.25 s 定七类</i>
+            </button>
+            <button class="jstep" data-step="stg-seq">
+              <b>02</b><span>序列级</span><i>连续 K 窗才告警</i>
+            </button>
+            <button class="jstep" data-step="stg-set">
+              <b>03</b><span>整库级</span><i>逐条对标签</i>
+            </button>
+          </div>
+
+          <!-- 01 窗口级 -->
+          <div class="jstage active" id="stg-window">
+            <div class="js-rail">
+              <b>01</b>
+              <span>窗口级<i>0.25 s 定七类</i></span>
+            </div>
+            <div class="js-body grid-single">
+              <div class="panel">
+                <div class="panel-head">
+                  <h3>信号输入</h3>
+                  <span class="cap">CSI 幅度 · 250 × 90</span>
+                </div>
+
+                <div class="field">
+                  <label class="field-label">示例样本 <span class="hint" id="single-sample-name">未选择</span></label>
+                  <div class="sample-grid" id="sample-grid"></div>
+                </div>
+
+                <div class="field">
+                  <label class="field-label">或上传自己的 CSI 文件</label>
+                  <label class="dropzone" id="dropzone">
+                    <input type="file" id="file-input" accept=".npy,.csv" hidden />
+                    <span class="dz-icon" aria-hidden="true">↑</span>
+                    <span class="dz-title">点击选择 或 拖拽文件到这里</span>
+                    <span class="dz-sub">支持 .npy / .csv，形状 250 × 90</span>
+                  </label>
+                  <div class="file-chosen" id="file-chosen" hidden></div>
+                </div>
+
+                <div class="actions">
+                  <button class="btn ghost" id="btn-predict">只判这一个窗口</button>
+                  <button class="btn ghost" id="btn-compare">双模型对比</button>
+                </div>
+                <p class="foot-note">判定只依赖 CSI 幅度图，无需摄像头，也无需佩戴任何设备。</p>
+              </div>
+
+              <div class="panel result-panel">
+                <div class="empty-state" id="result-empty">
+                  <div class="empty-ring" aria-hidden="true"></div>
+                  <h3>等待判定结果</h3>
+                  <p>选左侧样本、上传文件，或直接点顶部「一键判定」用仿真当前窗口。</p>
+                </div>
+
+                <div id="result-body" hidden>
+                  <div class="hero" id="hero">
+                    <div class="hero-icon" id="hero-icon">✓</div>
+                    <div class="hero-text">
+                      <span class="hero-tag" id="hero-tag">识别完成</span>
+                      <h2 id="hero-title">正常活动</h2>
+                      <p id="hero-sub">动作类型：走路</p>
+                    </div>
+                    <div class="hero-pill" id="hero-pill">正常</div>
+                  </div>
+
+                  <div class="kpi-row">
+                    <div class="kpi"><span>预测动作</span><b id="kpi-class">—</b></div>
+                    <div class="kpi"><span>置信度</span><b id="kpi-conf">—</b></div>
+                    <div class="kpi"><span>推理耗时</span><b id="kpi-time">—</b></div>
+                    <div class="kpi"><span>真实标签</span><b id="kpi-true">—</b></div>
+                  </div>
+
+                  <div class="result-grid">
+                    <div class="sub-card">
+                      <div class="sub-head">
+                        <h3>七类置信度</h3>
+                        <span class="cap" id="score-cap">argmax</span>
+                      </div>
+                      <div class="score-list" id="score-list"></div>
+                      <div class="score-foot">
+                        <div><span>跌倒概率</span><b id="sf-fall">—</b></div>
+                        <div><span>Top1–Top2 差距</span><b id="sf-gap">—</b></div>
+                      </div>
+                    </div>
+
+                    <div class="sub-card">
+                      <div class="sub-head">
+                        <h3>CSI 幅度热力图</h3>
+                        <span class="cap">已按 2 倍隔行采样</span>
+                      </div>
+                      <div class="heat-wrap">
+                        <canvas id="heatmap" width="880" height="560"></canvas>
+                      </div>
+                      <div class="legend">
+                        <span>弱</span><div class="legend-bar"></div><span>强</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="alert-panel" id="alert-panel" hidden>
+                    <div class="alert-head">
+                      <span class="alert-badge">跌倒告警</span>
+                      <span class="alert-time" id="alert-time"></span>
+                    </div>
+                    <h3>发现跌倒风险，请按流程处置</h3>
+                    <ol class="alert-steps">
+                      <li><b>立即确认</b>：呼叫老人姓名，观察是否有回应。</li>
+                      <li><b>判断伤情</b>：询问疼痛部位，不要贸然搬动。</li>
+                      <li><b>联系支援</b>：无回应或疑似骨折，立即通知家属 / 医护。</li>
+                    </ol>
+                    <div class="alert-actions">
+                      <button class="btn danger" id="btn-ack">标记已处置</button>
+                      <button class="btn ghost" id="btn-ignore">仅作演示，忽略</button>
+                    </div>
+                  </div>
+
+                  <div class="compare-panel" id="compare-panel" hidden>
+                    <div class="sub-head"><h3>双模型对比</h3><span class="cap">同一样本</span></div>
+                    <div class="compare-grid" id="compare-grid"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 02 序列级 -->
+          <div class="jstage" id="stg-seq">
+            <div class="js-rail">
+              <b>02</b>
+              <span>序列级<i>连续 K 窗才告警</i></span>
+            </div>
+            <div class="js-body grid-stream">
+              <div class="panel">
+                <div class="panel-head">
+                  <h3>滑窗流设置</h3>
+                  <span class="cap">多段首尾相接</span>
+                </div>
+                <p class="desc">
+                  把多段样本首尾拼成一条连续 CSI 流，按步长滑窗推理；连续 <b>K</b> 个窗口都判为跌倒才触发告警，用来抑制单窗口抖动造成的误报。
+                </p>
+
+                <div class="field">
+                  <label class="field-label">场景预设</label>
+                  <div class="preset-row">
+                    <button class="preset" data-preset="walk_1,fall_1">走路 → 跌倒</button>
+                    <button class="preset" data-preset="walk,sit_down,stand_up">日常活动（无跌倒）</button>
+                    <button class="preset" data-preset="walk_1,fall_1,lie_down_0">跌倒 → 倒地不动</button>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="field-label">信号片段顺序 <span class="hint" id="seq-count">未选择</span></label>
+                  <div class="seq-picker" id="seq-picker"></div>
+                </div>
+
+                <div class="actions">
+                  <button class="btn ghost" id="btn-stream">只跑这条流</button>
+                  <button class="btn ghost" id="btn-room-seq">按仿真剧本铺流</button>
+                  <button class="btn ghost" id="btn-stream-clear">清空结果</button>
+                </div>
+                <p class="foot-note">命中规则：跌倒概率 ≥ 阈值、且连续 K 个窗口都命中，才在曲线上打红点并触发告警。</p>
+              </div>
+
+              <div class="stream-right">
+                <div class="alert-banner" id="stream-alert" hidden>
+                  <div class="ab-icon">!</div>
+                  <div class="ab-text">
+                    <h3 id="stream-alert-title">检测到跌倒</h3>
+                    <p id="stream-alert-sub">—</p>
+                  </div>
+                  <button class="btn danger small-btn" id="btn-stream-ack">确认处置</button>
+                </div>
+
+                <div class="panel chart-card">
+                  <div class="panel-head">
+                    <h3>跌倒概率曲线</h3>
+                    <span class="cap" id="stream-meta">尚未运行</span>
+                  </div>
+                  <div class="chart-wrap">
+                    <canvas id="stream-chart" width="1000" height="380"></canvas>
+                  </div>
+                  <div class="chart-legend">
+                    <span><i class="lg-line"></i>跌倒概率</span>
+                    <span><i class="lg-area"></i>告警阈值</span>
+                    <span><i class="lg-mark"></i>触发点</span>
+                    <span><i class="lg-band"></i>片段边界</span>
+                  </div>
+                </div>
+
+                <div class="panel">
+                  <div class="panel-head">
+                    <h3>窗口判定明细</h3>
+                    <span class="cap" id="window-meta">—</span>
+                  </div>
+                  <div class="table-wrap short">
+                    <table class="data-table" id="window-table">
+                      <thead>
+                        <tr><th>窗口</th><th>帧区间</th><th>预测</th><th>置信度</th><th>跌倒概率</th><th>连续命中</th></tr>
+                      </thead>
+                      <tbody><tr class="placeholder"><td colspan="6">运行后逐窗列出判定结果</td></tr></tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 03 整库级 -->
+          <div class="jstage" id="stg-set">
+            <div class="js-rail">
+              <b>03</b>
+              <span>整库级<i>逐条对标签</i></span>
+            </div>
+            <div class="js-body">
+              <div class="panel">
+                <div class="panel-head">
+                  <h3>整库核对</h3>
+                  <span class="cap">一次跑完整个样本库，逐条核对结果</span>
+                </div>
+                <div class="batch-controls">
+                  <div class="field grow">
+                    <label class="field-label">选择样本 <span class="hint" id="batch-count">0 / 0</span></label>
+                    <div class="batch-picker" id="batch-picker"></div>
+                  </div>
+                  <div class="actions vertical">
+                    <button class="btn ghost" id="btn-batch">只跑选中的</button>
+                    <button class="btn ghost" id="btn-batch-all">全选 / 取消全选</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="stat-row" id="batch-stats" hidden>
+                <div class="stat"><span>检测样本</span><b id="bs-total">0</b></div>
+                <div class="stat"><span>判定正确</span><b id="bs-correct">0</b></div>
+                <div class="stat accent"><span>整体准确率</span><b id="bs-acc">—</b></div>
+                <div class="stat"><span>跌倒检出</span><b id="bs-fall">—</b></div>
+                <div class="stat"><span>总耗时</span><b id="bs-time">—</b></div>
+              </div>
+
+              <div class="panel" id="batch-result-card" hidden>
+                <div class="panel-head">
+                  <h3>逐条结果</h3>
+                  <button class="btn link" id="btn-batch-csv">导出 CSV</button>
+                </div>
+                <div class="table-wrap">
+                  <table class="data-table" id="batch-table">
+                    <thead>
+                      <tr><th>#</th><th>样本</th><th>真实标签</th><th>预测结果</th><th>置信度</th><th>判定</th></tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+        </div>
+      </div>
+</section>
+
+<!-- ========== 模型能力 ========== -->
+    <section class="pane" id="pane-model">
+      <div class="selftest-strip" data-scope="model"></div>
+      <div class="card flat">
+        <div class="card-head">
+          <h2>模型能力</h2>
+          <span class="cap" id="model-meta">测试集评估</span>
+        </div>
+        <p class="desc">
+          三个模型在同一份 UT-HAR 测试集（500 个窗口）上评估，输入统一为 250×90 的 CSI 幅度图；三流融合额外用到了多普勒通道。指标由 <code>web/build_metrics_v4.py</code> 预计算，页面直接读取。
+        </p>
+      </div>
+      <div class="model-grid" id="model-cards">
+        <div class="empty-state small"><h3>正在加载指标…</h3></div>
+      </div>
+    </section>
+
+    <!-- ========== 告警记录 ========== -->
+    <section class="pane" id="pane-events">
+      <div class="selftest-strip" data-scope="events"></div>
+      <div class="card">
+        <div class="card-head">
+          <h2>告警记录</h2>
+          <div class="head-actions">
+            <button class="btn link" id="btn-events-refresh">刷新</button>
+            <button class="btn link" id="btn-events-export">导出 CSV</button>
+            <button class="btn link danger-text" id="btn-events-clear">清空</button>
+          </div>
+        </div>
+        <div class="events-summary" id="events-summary">
+          <span>单样本判定、批量检测、连续监测中产生的跌倒告警都会记录在这里。</span>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table" id="events-table">
+            <thead>
+              <tr><th>时间</th><th>来源</th><th>模型</th><th>预测动作</th><th>置信度</th><th>说明</th><th>状态</th><th>操作</th></tr>
+            </thead>
+            <tbody><tr class="placeholder"><td colspan="8">暂无告警记录</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>UT-HAR 公开数据集 · WiFi CSI 非接触感知</span>
+      <span id="foot-device">—</span>
+    </footer>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}?v=40"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+设备: cpu | 模型: mobilelite | 通道: 2 | 轮数: 1
+可训练参数量: 12,313
+Epoch 001 | 训练 loss 1.8606 acc 0.3256 | 验证 loss 1.7929 acc 0.2944 | 6.5s
+
+===== 测试集结果 =====
+
+整体准确率: 0.2940  (样本数=500)
+
+每类指标:
+类别                精度      召回      F1      样本
+lie down       0.000   0.000   0.000      66
+fall           0.000   0.000   0.000      45
+walk           0.294   1.000   0.454     147
+pickup         0.000   0.000   0.000      50
+run            0.000   0.000   0.000     121
+sit down       0.000   0.000   0.000      40
+stand up       0.000   0.000   0.000      31
+
+跌倒专项 (fall vs 其余):
+  跌倒检出率(召回): 0.000  精度: 0.000  F1: 0.000  误报率: 0.000
+  TP=0 FN=45 FP=0 TN=455
+
+混淆矩阵 (行=真实, 列=预测):
+         lie do    fall    walk  pickup     run  sit do  stand 
+lie do        0       0      66       0       0       0       0
+fall          0       0      45       0       0       0       0
+walk          0       0     147       0       0       0       0
+pickup        0       0      50       0       0       0       0
+run           0       0     121       0       0       0       0
+sit do        0       0      40       0       0       0       0
+stand         0       0      31       0       0       0       0
+
+最优验证精度: 0.2944 | 前向耗时 1.51 ms
+权重: D:\基于CSI的人体姿态与跌倒检测研究\versions\v4_wireless\checkpoints\mobilelite_uthar.pt
+指标: D:\基于CSI的人体姿态与跌倒检测研究\bench\v4_eval_mobilelite_smoke.json

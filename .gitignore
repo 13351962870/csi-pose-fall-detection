@@ -1,25 +1,15 @@
-# ---- Python 环境与缓存 ----
+# ---- 唯一排除项：虚拟环境（可由 requirements.txt 重建，2.2 万个文件）----
 .venv/
-__pycache__/
-*.py[cod]
-*.egg-info/
 
-# ---- IDE ----
-.idea/
-.vscode/
+# ---- 超过 GitHub 100MB 单文件上限，改由 Release 附件提供 ----
+Data/UT_HAR/data/X_train.csv
+Data/UT_HAR.zip
+cache/uthar_train_amp.npy
+cache/uthar_train_dop.npy
+versions/v4_wireless/cache/uthar_train_amp.npy
+versions/v4_wireless/cache/uthar_train_dop.npy
 
-# ---- 大数据集与历史版本（体积过大，不入库）----
-Data/
-versions/
-cache/
-
-# ---- 日志与临时备份 ----
-*.log
-*.bak
-*.bak2
-server.err
-
-# ---- 系统文件 ----
+# ---- 系统垃圾文件 ----
 .DS_Store
 Thumbs.db
 desktop.ini

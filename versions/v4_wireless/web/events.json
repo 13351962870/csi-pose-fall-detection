@@ -1,0 +1,111 @@
+[
+  {
+    "id": "6d5036f3",
+    "time": "2026-12-15 23:32:11",
+    "source": "实时接入 · replay",
+    "model": "mobilelite",
+    "model_display": "MobileLiteCNN",
+    "predicted": "fall",
+    "predicted_cn": "跌倒",
+    "confidence": 0.8747,
+    "detail": "连续 2 个实时窗口判为跌倒，来源 replay",
+    "status": "待处置"
+  },
+  {
+    "id": "df08694d",
+    "time": "2026-12-15 23:31:24",
+    "source": "实时接入 · replay",
+    "model": "mobilelite",
+    "model_display": "MobileLiteCNN",
+    "predicted": "fall",
+    "predicted_cn": "跌倒",
+    "confidence": 0.8747,
+    "detail": "连续 2 个实时窗口判为跌倒，来源 replay",
+    "status": "待处置"
+  },
+  {
+    "id": "396bab93",
+    "time": "2026-12-15 23:24:32",
+    "source": "批量检测 · fall_1",
+    "model": "fusion",
+    "model_display": "三流融合",
+    "predicted": "fall",
+    "predicted_cn": "跌倒",
+    "confidence": 0.8604,
+    "detail": "",
+    "status": "已处置",
+    "acked_at": "2026-12-15 23:24:33"
+  },
+  {
+    "id": "ed0721b3",
+    "time": "2026-12-15 23:24:32",
+    "source": "批量检测 · fall_0",
+    "model": "fusion",
+    "model_display": "三流融合",
+    "predicted": "fall",
+    "predicted_cn": "跌倒",
+    "confidence": 0.4803,
+    "detail": "",
+    "status": "待处置"
+  },
+  {
+    "id": "ea748e56",
+    "time": "2026-12-15 23:24:31",
+    "source": "单样本 · upload_fall.npy",
+    "model": "mobilelite",
+    "model_display": "MobileLiteCNN",
+    "predicted": "fall",
+    "predicted_cn": "跌倒",
+    "confidence": 0.7556,
+    "detail": "",
+    "status": "待处置"
+  },
+  {
+    "id": "9852349b",
+    "time": "2026-12-15 23:24:31",
+    "source": "单样本 · fall_1",
+    "model": "mobilelite",
+    "model_display": "MobileLiteCNN",
+    "predicted": "fall",
+    "predicted_cn": "跌倒",
+    "confidence": 0.7556,
+    "detail": "",
+    "status": "待处置"
+  },
+  {
+    "id": "c926031e",
+    "time": "2026-12-15 23:24:31",
+    "source": "单样本 · fall_1",
+    "model": "lenet",
+    "model_display": "LeNetCNN",
+    "predicted": "fall",
+    "predicted_cn": "跌倒",
+    "confidence": 0.9989,
+    "detail": "",
+    "status": "待处置"
+  },
+  {
+    "id": "5c4f83fb",
+    "time": "2026-12-15 23:24:31",
+    "source": "单样本 · fall_1",
+    "model": "fusion",
+    "model_display": "三流融合",
+    "predicted": "fall",
+    "predicted_cn": "跌倒",
+    "confidence": 0.8604,
+    "detail": "",
+    "status": "待处置"
+  },
+  {
+    "id": "3727f812",
+    "time": "2026-12-15 23:23:18",
+    "source": "实时接入 · replay",
+    "model": "mobilelite",
+    "model_display": "MobileLiteCNN",
+    "predicted": "fall",
+    "predicted_cn": "跌倒",
+    "confidence": 0.8747,
+    "detail": "连续 2 个实时窗口判为跌倒，来源 replay",
+    "status": "待处置"
+  }
+]

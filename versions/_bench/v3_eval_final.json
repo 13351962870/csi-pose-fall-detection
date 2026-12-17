@@ -1,0 +1,108 @@
+{
+  "lenet": {
+    "acc": 0.948,
+    "params": 295655,
+    "per_class": {
+      "lie": {
+        "n": 66,
+        "recall": 0.8939
+      },
+      "fall": {
+        "n": 45,
+        "recall": 1.0
+      },
+      "walk": {
+        "n": 147,
+        "recall": 0.9592
+      },
+      "pickup": {
+        "n": 50,
+        "recall": 0.98
+      },
+      "run": {
+        "n": 121,
+        "recall": 0.9752
+      },
+      "sit": {
+        "n": 40,
+        "recall": 0.825
+      },
+      "stand": {
+        "n": 31,
+        "recall": 0.9355
+      }
+    },
+    "shift": {
+      "-50": {
+        "acc": 0.942,
+        "fall_recall": 0.9778
+      },
+      "-25": {
+        "acc": 0.948,
+        "fall_recall": 0.9778
+      },
+      "25": {
+        "acc": 0.948,
+        "fall_recall": 1.0
+      },
+      "50": {
+        "acc": 0.946,
+        "fall_recall": 1.0
+      }
+    },
+    "size_kb": 1158.6
+  },
+  "mobilelite": {
+    "acc": 0.942,
+    "params": 12248,
+    "per_class": {
+      "lie": {
+        "n": 66,
+        "recall": 0.8788
+      },
+      "fall": {
+        "n": 45,
+        "recall": 0.9556
+      },
+      "walk": {
+        "n": 147,
+        "recall": 0.9932
+      },
+      "pickup": {
+        "n": 50,
+        "recall": 1.0
+      },
+      "run": {
+        "n": 121,
+        "recall": 0.9587
+      },
+      "sit": {
+        "n": 40,
+        "recall": 0.75
+      },
+      "stand": {
+        "n": 31,
+        "recall": 0.9032
+      }
+    },
+    "shift": {
+      "-50": {
+        "acc": 0.934,
+        "fall_recall": 0.9333
+      },
+      "-25": {
+        "acc": 0.942,
+        "fall_recall": 0.9333
+      },
+      "25": {
+        "acc": 0.954,
+        "fall_recall": 0.9778
+      },
+      "50": {
+        "acc": 0.94,
+        "fall_recall": 0.9778
+      }
+    },
+    "size_kb": 56.9
+  }
+}

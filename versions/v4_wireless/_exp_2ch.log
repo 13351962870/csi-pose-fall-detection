@@ -1,0 +1,16 @@
+设备: cpu | 模型: mobilelite | 通道: 2 | 轮数: 40
+可训练参数量: 12,313
+Epoch 001 | 训练 loss 1.8839 acc 0.2909 | 验证 loss 1.9098 acc 0.2419 | 16.3s
+Epoch 002 | 训练 loss 1.6884 acc 0.3973 | 验证 loss 1.4797 acc 0.3548 | 16.0s
+Epoch 003 | 训练 loss 1.4010 acc 0.4775 | 验证 loss 1.2276 acc 0.4698 | 15.1s
+Epoch 004 | 训练 loss 1.2846 acc 0.5137 | 验证 loss 1.1572 acc 0.5242 | 15.2s
+Epoch 005 | 训练 loss 1.2144 acc 0.5376 | 验证 loss 1.3446 acc 0.4496 | 15.0s
+Epoch 006 | 训练 loss 1.1584 acc 0.5685 | 验证 loss 0.9923 acc 0.5948 | 15.2s
+Epoch 007 | 训练 loss 1.1143 acc 0.5849 | 验证 loss 0.9827 acc 0.5988 | 14.6s
+Epoch 008 | 训练 loss 1.0681 acc 0.6075 | 验证 loss 1.0531 acc 0.5484 | 14.3s
+Epoch 009 | 训练 loss 1.0167 acc 0.6379 | 验证 loss 0.9574 acc 0.6028 | 14.9s
+Epoch 010 | 训练 loss 0.9917 acc 0.6490 | 验证 loss 0.8406 acc 0.6714 | 15.3s
+Epoch 011 | 训练 loss 0.9444 acc 0.6701 | 验证 loss 0.8888 acc 0.6573 | 12.8s
+Epoch 012 | 训练 loss 0.9150 acc 0.6764 | 验证 loss 0.7679 acc 0.7117 | 5.0s
+Epoch 013 | 训练 loss 0.8693 acc 0.7010 | 验证 loss 1.1847 acc 0.4940 | 5.4s
+Epoch 014 | 训练 loss 0.8456 acc 0.7030 | 验证 loss 0.9780 acc 0.5847 | 5.2s

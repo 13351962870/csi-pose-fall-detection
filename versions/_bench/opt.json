@@ -1,0 +1,72 @@
+{
+  "lenet": {
+    "accuracy": 0.958,
+    "temperature": 0.88,
+    "ece_before": 0.0203,
+    "ece_after": 0.0234,
+    "conf_before": 0.9495,
+    "conf_after": 0.9576,
+    "nll_before": 0.1439,
+    "nll_after": 0.1449,
+    "speed": [
+      {
+        "tag": "eager",
+        "p50_ms": 1.08,
+        "p95_ms": 1.499,
+        "mean_ms": 1.128
+      },
+      {
+        "tag": "jit.trace",
+        "p50_ms": 1.195,
+        "p95_ms": 1.91,
+        "mean_ms": 1.25
+      },
+      {
+        "tag": "dynamic_int8",
+        "p50_ms": 1.546,
+        "p95_ms": 2.291,
+        "mean_ms": 1.737
+      }
+    ],
+    "size_mb": {
+      "eager": 1.131,
+      "jit": 1.131,
+      "int8": 0.568
+    }
+  },
+  "mobilelite": {
+    "accuracy": 0.916,
+    "temperature": 0.74,
+    "ece_before": 0.0472,
+    "ece_after": 0.0233,
+    "conf_before": 0.8709,
+    "conf_after": 0.9077,
+    "nll_before": 0.2837,
+    "nll_after": 0.276,
+    "speed": [
+      {
+        "tag": "eager",
+        "p50_ms": 0.945,
+        "p95_ms": 1.677,
+        "mean_ms": 1.036
+      },
+      {
+        "tag": "jit.trace",
+        "p50_ms": 0.803,
+        "p95_ms": 1.363,
+        "mean_ms": 0.878
+      },
+      {
+        "tag": "dynamic_int8",
+        "p50_ms": 1.071,
+        "p95_ms": 1.658,
+        "mean_ms": 1.154
+      }
+    ],
+    "size_mb": {
+      "eager": 0.04,
+      "jit": 0.04,
+      "int8": 0.028
+    }
+  }
+}

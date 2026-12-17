@@ -1,0 +1,86 @@
+[
+  {
+    "id": "lie_down_0",
+    "file": "lie_down_0.npy",
+    "label": 0,
+    "class_name": "lie down"
+  },
+  {
+    "id": "lie_down_1",
+    "file": "lie_down_1.npy",
+    "label": 0,
+    "class_name": "lie down"
+  },
+  {
+    "id": "fall_0",
+    "file": "fall_0.npy",
+    "label": 1,
+    "class_name": "fall"
+  },
+  {
+    "id": "fall_1",
+    "file": "fall_1.npy",
+    "label": 1,
+    "class_name": "fall"
+  },
+  {
+    "id": "walk_0",
+    "file": "walk_0.npy",
+    "label": 2,
+    "class_name": "walk"
+  },
+  {
+    "id": "walk_1",
+    "file": "walk_1.npy",
+    "label": 2,
+    "class_name": "walk"
+  },
+  {
+    "id": "pickup_0",
+    "file": "pickup_0.npy",
+    "label": 3,
+    "class_name": "pickup"
+  },
+  {
+    "id": "pickup_1",
+    "file": "pickup_1.npy",
+    "label": 3,
+    "class_name": "pickup"
+  },
+  {
+    "id": "run_0",
+    "file": "run_0.npy",
+    "label": 4,
+    "class_name": "run"
+  },
+  {
+    "id": "run_1",
+    "file": "run_1.npy",
+    "label": 4,
+    "class_name": "run"
+  },
+  {
+    "id": "sit_down_0",
+    "file": "sit_down_0.npy",
+    "label": 5,
+    "class_name": "sit down"
+  },
+  {
+    "id": "sit_down_1",
+    "file": "sit_down_1.npy",
+    "label": 5,
+    "class_name": "sit down"
+  },
+  {
+    "id": "stand_up_0",
+    "file": "stand_up_0.npy",
+    "label": 6,
+    "class_name": "stand up"
+  },
+  {
+    "id": "stand_up_1",
+    "file": "stand_up_1.npy",
+    "label": 6,
+    "class_name": "stand up"
+  }
+]

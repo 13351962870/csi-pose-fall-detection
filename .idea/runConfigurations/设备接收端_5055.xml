@@ -1,0 +1,25 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="设备接收端 5055（模拟护士站）" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="false">
+    <module name="基于CSI的人体姿态与跌倒检测研究" />
+    <option name="ENV_FILES" value="" />
+    <option name="INTERPRETER_OPTIONS" value="-u" />
+    <option name="PARENT_ENVS" value="true" />
+    <envs>
+      <env name="PYTHONPATH" value="$PROJECT_DIR$\versions\v4_wireless" />
+      <env name="PYTHONIOENCODING" value="utf-8" />
+    </envs>
+    <option name="SDK_HOME" value="" />
+    <option name="SDK_NAME" value="Python 3.10 (基于CSI的人体姿态与跌倒检测研究)" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$\versions\v4_wireless" />
+    <option name="IS_MODULE_SDK" value="true" />
+    <option name="ADD_CONTENT_ROOTS" value="true" />
+    <option name="ADD_SOURCE_ROOTS" value="true" />
+    <option name="SCRIPT_NAME" value="tools/mock_device_receiver.py" />
+    <option name="PARAMETERS" value="--port 5055" />
+    <option name="SHOW_COMMAND_LINE" value="false" />
+    <option name="EMULATE_TERMINAL" value="false" />
+    <option name="INPUT_REDIRECTION_MODE" value="NONE" />
+    <option name="RUN_TOOL" value="false" />
+    <method v="2" />
+  </configuration>
+</component>

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "55da8986",
+    "time": "2026-12-02 13:02:18",
+    "source": "连续监测 · 9/11 窗触发",
+    "model": "lenet",
+    "model_display": "LeNetCNN",
+    "predicted": "fall",
+    "predicted_cn": "跌倒",
+    "confidence": 0.9998,
+    "detail": "连续 3 窗判为跌倒，阈值 0.50",
+    "status": "待处置"
+  },
+  {
+    "id": "f71a8a7d",
+    "time": "2026-12-02 13:02:16",
+    "source": "单样本 · fall_0",
+    "model": "lenet",
+    "model_display": "LeNetCNN",
+    "predicted": "fall",
+    "predicted_cn": "跌倒",
+    "confidence": 0.9993,
+    "detail": "",
+    "status": "待处置"
+  },
+  {
+    "id": "227eed36",
+    "time": "2026-12-02 13:02:13",
+    "source": "批量检测 · fall_1",
+    "model": "lenet",
+    "model_display": "LeNetCNN",
+    "predicted": "fall",
+    "predicted_cn": "跌倒",
+    "confidence": 1.0,
+    "detail": "",
+    "status": "待处置"
+  },
+  {
+    "id": "b3610f18",
+    "time": "2026-12-02 13:02:13",
+    "source": "批量检测 · fall_0",
+    "model": "lenet",
+    "model_display": "LeNetCNN",
+    "predicted": "fall",
+    "predicted_cn": "跌倒",
+    "confidence": 0.9993,
+    "detail": "",
+    "status": "待处置"
+  }
+]

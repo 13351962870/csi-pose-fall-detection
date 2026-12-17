@@ -1,0 +1,47 @@
+{
+  "version": "v2",
+  "root": "D:\\基于CSI的人体姿态与跌倒检测研究",
+  "corrupt_events": {
+    "truncated": {
+      "case": "截断JSON",
+      "events_after": 1,
+      "backup_written": true,
+      "backup_parseable": false,
+      "original_bytes_kept": true
+    },
+    "wrong_type": {
+      "case": "对象而非数组",
+      "events_after": 1,
+      "backup_written": true,
+      "backup_parseable": true,
+      "original_bytes_kept": true
+    }
+  },
+  "stream_default": {
+    "status": 400,
+    "has_error": true,
+    "error": "请先选择至少一段 CSI 片段再运行连续监测"
+  },
+  "heatmap": {
+    "shape": [
+      125,
+      90
+    ],
+    "dtype": "float64",
+    "vmin": 0.0,
+    "vmax": 0.9909
+  },
+  "cold_start": {
+    "cold_request_wall_ms": 12.92,
+    "cold_reported_latency_ms": 1.18,
+    "steady_p50_ms": 1.55,
+    "steady_all_ms": [
+      1.58,
+      1.5,
+      1.34,
+      1.71,
+      1.55
+    ],
+    "reported_last_ms": 1.1
+  }
+}

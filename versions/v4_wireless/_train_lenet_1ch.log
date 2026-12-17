@@ -1,0 +1,82 @@
+设备: cpu | 模型: lenet | 通道: 1 | 轮数: 18
+可训练参数量: 295,655
+Epoch 001 | 训练 loss 1.9144 acc 0.2736 | 验证 loss 1.8074 acc 0.2944 | 7.1s
+Epoch 002 | 训练 loss 1.9131 acc 0.2894 | 验证 loss 1.8542 acc 0.2944 | 6.9s
+Epoch 003 | 训练 loss 1.8783 acc 0.3073 | 验证 loss 1.6927 acc 0.3690 | 7.1s
+Epoch 004 | 训练 loss 1.6209 acc 0.4224 | 验证 loss 1.3722 acc 0.4839 | 7.2s
+Epoch 005 | 训练 loss 1.3512 acc 0.5275 | 验证 loss 1.1389 acc 0.5806 | 6.8s
+Epoch 006 | 训练 loss 1.1037 acc 0.6125 | 验证 loss 0.8438 acc 0.7177 | 6.7s
+Epoch 007 | 训练 loss 0.9385 acc 0.6749 | 验证 loss 0.6768 acc 0.7742 | 6.6s
+Epoch 008 | 训练 loss 0.7797 acc 0.7317 | 验证 loss 0.5270 acc 0.8387 | 6.9s
+Epoch 009 | 训练 loss 0.6783 acc 0.7682 | 验证 loss 0.4622 acc 0.8569 | 7.1s
+Epoch 010 | 训练 loss 0.6119 acc 0.7958 | 验证 loss 0.3724 acc 0.8750 | 6.8s
+Epoch 011 | 训练 loss 0.5115 acc 0.8247 | 验证 loss 0.3511 acc 0.8669 | 6.9s
+Epoch 012 | 训练 loss 0.4609 acc 0.8441 | 验证 loss 0.3453 acc 0.8891 | 7.0s
+Epoch 013 | 训练 loss 0.4220 acc 0.8552 | 验证 loss 0.2576 acc 0.9113 | 7.2s
+Epoch 014 | 训练 loss 0.3674 acc 0.8745 | 验证 loss 0.2200 acc 0.9375 | 7.0s
+Epoch 015 | 训练 loss 0.3287 acc 0.8826 | 验证 loss 0.1881 acc 0.9375 | 6.9s
+Epoch 016 | 训练 loss 0.3036 acc 0.8989 | 验证 loss 0.1742 acc 0.9435 | 7.0s
+Epoch 017 | 训练 loss 0.2629 acc 0.9135 | 验证 loss 0.2209 acc 0.9052 | 6.9s
+Epoch 018 | 训练 loss 0.2672 acc 0.9100 | 验证 loss 0.1571 acc 0.9395 | 7.3s
+
+===== 测试集结果 =====
+
+整体准确率: 0.9300  (样本数=500)
+
+每类指标:
+类别                精度      召回      F1      样本
+lie down       0.981   0.788   0.874      66
+fall           0.957   0.978   0.967      45
+walk           0.966   0.952   0.959     147
+pickup         0.873   0.960   0.914      50
+run            0.952   0.975   0.963     121
+sit down       0.810   0.850   0.829      40
+stand up       0.829   0.935   0.879      31
+
+跌倒专项 (fall vs 其余):
+  跌倒检出率(召回): 0.978  精度: 0.957  F1: 0.967  误报率: 0.004
+  TP=44 FN=1 FP=2 TN=453
+
+混淆矩阵 (行=真实, 列=预测):
+         lie do    fall    walk  pickup     run  sit do  stand 
+lie do       52       0       1       4       2       5       2
+fall          0      44       1       0       0       0       0
+walk          0       0     140       0       4       1       2
+pickup        0       2       0      48       0       0       0
+run           0       0       1       2     118       0       0
+sit do        1       0       2       1       0      34       2
+stand         0       0       0       0       0       2      29
+Traceback (most recent call last):
+  File "C:\Users\lenovo\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "C:\Users\lenovo\AppData\Local\Programs\Python\Python310\lib\runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "D:\基于CSI的人体姿态与跌倒检测研究\versions\v4_wireless\src\train.py", line 159, in <module>
+    main()
+  File "D:\基于CSI的人体姿态与跌倒检测研究\versions\v4_wireless\src\train.py", line 129, in main
+    latency = measure_latency(model, device)
+  File "D:\基于CSI的人体姿态与跌倒检测研究\.venv\lib\site-packages\torch\utils\_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "D:\基于CSI的人体姿态与跌倒检测研究\versions\v4_wireless\src\train.py", line 65, in measure_latency
+    model(dummy)
+  File "D:\基于CSI的人体姿态与跌倒检测研究\.venv\lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "D:\基于CSI的人体姿态与跌倒检测研究\.venv\lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\基于CSI的人体姿态与跌倒检测研究\versions\v4_wireless\src\models.py", line 40, in forward
+    x = self.encoder(x)
+  File "D:\基于CSI的人体姿态与跌倒检测研究\.venv\lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "D:\基于CSI的人体姿态与跌倒检测研究\.venv\lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\基于CSI的人体姿态与跌倒检测研究\.venv\lib\site-packages\torch\nn\modules\container.py", line 259, in forward
+    input = module(input)
+  File "D:\基于CSI的人体姿态与跌倒检测研究\.venv\lib\site-packages\torch\nn\modules\module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "D:\基于CSI的人体姿态与跌倒检测研究\.venv\lib\site-packages\torch\nn\modules\module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "D:\基于CSI的人体姿态与跌倒检测研究\.venv\lib\site-packages\torch\nn\modules\conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+  File "D:\基于CSI的人体姿态与跌倒检测研究\.venv\lib\site-packages\torch\nn\modules\conv.py", line 560, in _conv_forward
+    return F.conv2d(
+RuntimeError: Given groups=1, weight of size [32, 1, 7, 7], expected input[1, 2, 250, 90] to have 1 channels, but got 2 channels instead

@@ -1,0 +1,118 @@
+{
+  "lenet": {
+    "base_acc": 0.958,
+    "per_class": {
+      "lie": {
+        "n": 66,
+        "recall": 0.9242,
+        "precision": 0.9839
+      },
+      "fall": {
+        "n": 45,
+        "recall": 0.9556,
+        "precision": 1.0
+      },
+      "walk": {
+        "n": 147,
+        "recall": 0.9796,
+        "precision": 0.96
+      },
+      "pickup": {
+        "n": 50,
+        "recall": 1.0,
+        "precision": 0.9259
+      },
+      "run": {
+        "n": 121,
+        "recall": 0.9669,
+        "precision": 0.9915
+      },
+      "sit": {
+        "n": 40,
+        "recall": 0.925,
+        "precision": 0.8605
+      },
+      "stand": {
+        "n": 31,
+        "recall": 0.871,
+        "precision": 0.9
+      }
+    },
+    "shift": {
+      "25": {
+        "acc": 0.95,
+        "fall_recall": 0.9778
+      },
+      "50": {
+        "acc": 0.934,
+        "fall_recall": 0.9778
+      },
+      "-25": {
+        "acc": 0.95,
+        "fall_recall": 0.9333
+      },
+      "-50": {
+        "acc": 0.94,
+        "fall_recall": 0.9333
+      }
+    }
+  },
+  "mobilelite": {
+    "base_acc": 0.916,
+    "per_class": {
+      "lie": {
+        "n": 66,
+        "recall": 0.8485,
+        "precision": 0.875
+      },
+      "fall": {
+        "n": 45,
+        "recall": 0.9556,
+        "precision": 0.9348
+      },
+      "walk": {
+        "n": 147,
+        "recall": 0.9796,
+        "precision": 0.9863
+      },
+      "pickup": {
+        "n": 50,
+        "recall": 0.94,
+        "precision": 0.8393
+      },
+      "run": {
+        "n": 121,
+        "recall": 1.0,
+        "precision": 0.9453
+      },
+      "sit": {
+        "n": 40,
+        "recall": 0.625,
+        "precision": 0.8065
+      },
+      "stand": {
+        "n": 31,
+        "recall": 0.7097,
+        "precision": 0.7586
+      }
+    },
+    "shift": {
+      "25": {
+        "acc": 0.898,
+        "fall_recall": 0.9556
+      },
+      "50": {
+        "acc": 0.896,
+        "fall_recall": 0.9778
+      },
+      "-25": {
+        "acc": 0.898,
+        "fall_recall": 0.9556
+      },
+      "-50": {
+        "acc": 0.894,
+        "fall_recall": 0.9333
+      }
+    }
+  }
+}

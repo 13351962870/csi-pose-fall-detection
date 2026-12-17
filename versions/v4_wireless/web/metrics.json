@@ -1,0 +1,487 @@
+{
+  "generated_at": "2026-12-15 20:16:22",
+  "split": "test",
+  "device": "cpu",
+  "classes": [
+    "lie down",
+    "fall",
+    "walk",
+    "pickup",
+    "run",
+    "sit down",
+    "stand up"
+  ],
+  "channels": [
+    "amplitude",
+    "doppler"
+  ],
+  "wireless": {
+    "band": "5 GHz",
+    "standard": "IEEE 802.11n (HT20)",
+    "bandwidth_mhz": 20,
+    "nic": "Intel 5300 (Linux 802.11n CSI Tool)",
+    "tx_rx": "1 TX × 3 RX（3 个天线对）",
+    "subcarriers": 30,
+    "subcarrier_groups": 90,
+    "packets_per_window": 250,
+    "packet_rate_hz": 1000,
+    "scenario": "室内办公室，视距（LOS），6 名受试者",
+    "window_seconds": 0.25
+  },
+  "models": {
+    "lenet": {
+      "name": "LeNetCNN·幅度流",
+      "params": 295655,
+      "accuracy": 0.93,
+      "per_class": [
+        {
+          "class": "lie down",
+          "precision": 0.9811320754716981,
+          "recall": 0.7878787878787878,
+          "f1": 0.8739495798319327,
+          "support": 66,
+          "cn": "躺下"
+        },
+        {
+          "class": "fall",
+          "precision": 0.9565217391304348,
+          "recall": 0.9777777777777777,
+          "f1": 0.967032967032967,
+          "support": 45,
+          "cn": "跌倒"
+        },
+        {
+          "class": "walk",
+          "precision": 0.9655172413793104,
+          "recall": 0.9523809523809523,
+          "f1": 0.9589041095890412,
+          "support": 147,
+          "cn": "走路"
+        },
+        {
+          "class": "pickup",
+          "precision": 0.8727272727272727,
+          "recall": 0.96,
+          "f1": 0.9142857142857144,
+          "support": 50,
+          "cn": "捡起"
+        },
+        {
+          "class": "run",
+          "precision": 0.9516129032258065,
+          "recall": 0.9752066115702479,
+          "f1": 0.963265306122449,
+          "support": 121,
+          "cn": "跑步"
+        },
+        {
+          "class": "sit down",
+          "precision": 0.8095238095238095,
+          "recall": 0.85,
+          "f1": 0.8292682926829269,
+          "support": 40,
+          "cn": "坐下"
+        },
+        {
+          "class": "stand up",
+          "precision": 0.8285714285714286,
+          "recall": 0.9354838709677419,
+          "f1": 0.8787878787878788,
+          "support": 31,
+          "cn": "站起"
+        }
+      ],
+      "fall": {
+        "fall_recall": 0.9777777777777777,
+        "fall_precision": 0.9565217391304348,
+        "fall_f1": 0.967032967032967,
+        "false_alarm_rate": 0.004395604395604396,
+        "tp": 44,
+        "fn": 1,
+        "fp": 2,
+        "tn": 453
+      },
+      "confusion": [
+        [
+          52,
+          0,
+          1,
+          4,
+          2,
+          5,
+          2
+        ],
+        [
+          0,
+          44,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          140,
+          0,
+          4,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          0,
+          48,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          118,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          2,
+          1,
+          0,
+          34,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2,
+          29
+        ]
+      ],
+      "samples": 500,
+      "latency_ms": 0.577
+    },
+    "mobilelite": {
+      "name": "MobileLiteCNN·幅度流",
+      "params": 12248,
+      "accuracy": 0.912,
+      "per_class": [
+        {
+          "class": "lie down",
+          "precision": 0.9107142857142857,
+          "recall": 0.7727272727272727,
+          "f1": 0.8360655737704916,
+          "support": 66,
+          "cn": "躺下"
+        },
+        {
+          "class": "fall",
+          "precision": 0.9772727272727273,
+          "recall": 0.9555555555555556,
+          "f1": 0.9662921348314608,
+          "support": 45,
+          "cn": "跌倒"
+        },
+        {
+          "class": "walk",
+          "precision": 0.9864864864864865,
+          "recall": 0.9931972789115646,
+          "f1": 0.9898305084745763,
+          "support": 147,
+          "cn": "走路"
+        },
+        {
+          "class": "pickup",
+          "precision": 0.8392857142857143,
+          "recall": 0.94,
+          "f1": 0.8867924528301886,
+          "support": 50,
+          "cn": "捡起"
+        },
+        {
+          "class": "run",
+          "precision": 0.9830508474576272,
+          "recall": 0.9586776859504132,
+          "f1": 0.9707112970711298,
+          "support": 121,
+          "cn": "跑步"
+        },
+        {
+          "class": "sit down",
+          "precision": 0.78125,
+          "recall": 0.625,
+          "f1": 0.6944444444444444,
+          "support": 40,
+          "cn": "坐下"
+        },
+        {
+          "class": "stand up",
+          "precision": 0.6086956521739131,
+          "recall": 0.9032258064516129,
+          "f1": 0.7272727272727272,
+          "support": 31,
+          "cn": "站起"
+        }
+      ],
+      "fall": {
+        "fall_recall": 0.9555555555555556,
+        "fall_precision": 0.9772727272727273,
+        "fall_f1": 0.9662921348314608,
+        "false_alarm_rate": 0.002197802197802198,
+        "tp": 43,
+        "fn": 2,
+        "fp": 1,
+        "tn": 454
+      },
+      "confusion": [
+        [
+          51,
+          0,
+          0,
+          5,
+          1,
+          5,
+          4
+        ],
+        [
+          0,
+          43,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          146,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          47,
+          0,
+          1,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          3,
+          116,
+          0,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          0,
+          0,
+          25,
+          12
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          28
+        ]
+      ],
+      "samples": 500,
+      "latency_ms": 0.475
+    },
+    "fusion": {
+      "name": "三流融合",
+      "params": 605126,
+      "accuracy": 0.958,
+      "per_class": [
+        {
+          "class": "lie down",
+          "precision": 0.9824561403508771,
+          "recall": 0.8484848484848485,
+          "f1": 0.9105691056910568,
+          "support": 66,
+          "cn": "躺下"
+        },
+        {
+          "class": "fall",
+          "precision": 0.9777777777777777,
+          "recall": 0.9777777777777777,
+          "f1": 0.9777777777777777,
+          "support": 45,
+          "cn": "跌倒"
+        },
+        {
+          "class": "walk",
+          "precision": 0.9931972789115646,
+          "recall": 0.9931972789115646,
+          "f1": 0.9931972789115646,
+          "support": 147,
+          "cn": "走路"
+        },
+        {
+          "class": "pickup",
+          "precision": 0.9245283018867925,
+          "recall": 0.98,
+          "f1": 0.9514563106796116,
+          "support": 50,
+          "cn": "捡起"
+        },
+        {
+          "class": "run",
+          "precision": 0.9917355371900827,
+          "recall": 0.9917355371900827,
+          "f1": 0.9917355371900827,
+          "support": 121,
+          "cn": "跑步"
+        },
+        {
+          "class": "sit down",
+          "precision": 0.85,
+          "recall": 0.85,
+          "f1": 0.85,
+          "support": 40,
+          "cn": "坐下"
+        },
+        {
+          "class": "stand up",
+          "precision": 0.8108108108108109,
+          "recall": 0.967741935483871,
+          "f1": 0.8823529411764706,
+          "support": 31,
+          "cn": "站起"
+        }
+      ],
+      "fall": {
+        "fall_recall": 0.9777777777777777,
+        "fall_precision": 0.9777777777777777,
+        "fall_f1": 0.9777777777777777,
+        "false_alarm_rate": 0.002197802197802198,
+        "tp": 44,
+        "fn": 1,
+        "fp": 1,
+        "tn": 454
+      },
+      "confusion": [
+        [
+          56,
+          0,
+          0,
+          3,
+          0,
+          5,
+          2
+        ],
+        [
+          0,
+          44,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          146,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          49,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          120,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          0,
+          0,
+          34,
+          4
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          30
+        ]
+      ],
+      "samples": 500,
+      "latency_ms": 1.512,
+      "members": [
+        {
+          "model": "mobilelite_1ch",
+          "weight": 0.25
+        },
+        {
+          "model": "lenet_1ch",
+          "weight": 0.5
+        },
+        {
+          "model": "lenet_2ch",
+          "weight": 0.25
+        }
+      ]
+    }
+  },
+  "variants": {
+    "lenet": {
+      "single_channel": null,
+      "dual_channel": {
+        "accuracy": 0.794,
+        "fall_recall": 0.7333333333333333,
+        "params": 297223,
+        "epochs": 18
+      }
+    },
+    "mobilelite": {
+      "single_channel": null,
+      "dual_channel": {
+        "accuracy": 0.874,
+        "fall_recall": 0.8666666666666667,
+        "params": 12313,
+        "epochs": 25
+      }
+    }
+  }
+}
